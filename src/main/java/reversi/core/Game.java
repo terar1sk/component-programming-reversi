@@ -9,10 +9,14 @@ public class Game{
     private Stone nowStone;
     private boolean gameOver;
 
-    public Game(){
-        board = new Board();
+    public Game(int boardSize){
+        board = new Board(boardSize);
         nowStone = Stone.BLACK;
         gameOver = false;
+    }
+
+    public Game(){
+        this(8);
     }
 
     public Board getBoard(){

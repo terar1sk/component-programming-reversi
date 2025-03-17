@@ -2,28 +2,34 @@ package main.java.reversi.core;
 
 
 public class Board{
-    private final int SIZE = 8;
+    private final int size;
     private Stone[][] board;
 
-    public Board(){
-        board = new Stone[SIZE][SIZE];
+    public Board(int size){
+        this.size = size;
+        board = new Stone[size][size];
         loadBoard();
     }
 
+    public Board(){
+        this(8);
+    }
+
     private void loadBoard(){
-        for(int a = 0; a < SIZE; a++){
-            for(int b = 0; b < SIZE; b++){
+        for(int a = 0; a < size; a++){
+            for(int b = 0; b < size; b++){
                 board[a][b] = Stone.EMPTY;
             }
         }
-        board[3][3] = Stone.WHITE;
-        board[3][4] = Stone.BLACK;
-        board[4][3] = Stone.BLACK;
-        board[4][4] = Stone.WHITE;
+        int mid = size / 2;
+        board[mid - 1][mid - 1] = Stone.WHITE;
+        board[mid - 1][mid] = Stone.BLACK;
+        board[mid][mid - 1] = Stone.BLACK;
+        board[mid][mid] = Stone.WHITE;
     }
 
     public int getSize(){
-        return SIZE;
+        return size;
     }
 
     public Stone[][] getBoard(){
