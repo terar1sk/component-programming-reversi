@@ -8,6 +8,10 @@ import org.springframework.context.annotation.Configuration;
 import sk.tuke.gamestudio.service.ScoreService;
 import sk.tuke.gamestudio.service.ScoreServiceJdbc;
 import sk.tuke.gamestudio.service.ScoreServiceJPA;
+import sk.tuke.gamestudio.service.CommentService;
+import sk.tuke.gamestudio.service.RatingService;
+import sk.tuke.gamestudio.service.CommentServiceJPA;
+import sk.tuke.gamestudio.service.RatingServiceJPA;
 
 @SpringBootApplication
 @Configuration
@@ -20,5 +24,15 @@ public class GameStudioServer{
     @Bean
     public ScoreService scoreService(){
         return new ScoreServiceJPA();
+    }
+
+    @Bean
+    public CommentService commentService(){
+        return new CommentServiceJPA();
+    }
+
+    @Bean
+    public RatingService ratingService(){
+        return new RatingServiceJPA();
     }
 }

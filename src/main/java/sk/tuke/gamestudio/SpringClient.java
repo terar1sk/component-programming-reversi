@@ -13,6 +13,10 @@ import sk.tuke.gamestudio.game.reversi.core.Game;
 import sk.tuke.gamestudio.game.reversi.ui.Console;
 import sk.tuke.gamestudio.service.ScoreService;
 import sk.tuke.gamestudio.service.ScoreServiceRestClient;
+import sk.tuke.gamestudio.service.CommentService;
+import sk.tuke.gamestudio.service.RatingService;
+import sk.tuke.gamestudio.service.CommentServiceJPA;
+import sk.tuke.gamestudio.service.RatingServiceJPA;
 
 @SpringBootApplication
 @ComponentScan(excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX,
@@ -48,5 +52,15 @@ public class SpringClient{
     @Bean
     public ScoreService scoreService(){
         return new ScoreServiceRestClient();
+    }
+
+    @Bean
+    public CommentService commentService(){
+        return new CommentServiceJPA();
+    }
+
+    @Bean
+    public RatingService ratingService(){
+        return new RatingServiceJPA();
     }
 }

@@ -1,0 +1,65 @@
+@game_name=Reversi
+@player_name=Lera
+@points=32
+@played_on_timestamp=2025-04-08T12:34:56
+@comment_text=Great game!
+@commented_on_timestamp=2025-04-08T12:35:00
+@rating=4
+@rated_on_timestamp=2025-04-08T12:35:30
+
+###
+// Add score
+POST http://localhost:8080/api/score
+Content-Type: application/json
+
+{
+  "game": "{{game_name}}",
+  "player": "{{player_name}}",
+  "points": {{points}},
+  "playedOn": "{{played_on_timestamp}}"
+}
+###
+
+# Get scores for a game
+GET http://localhost:8080/api/score/{{game_name}}
+Content-Type: application/json
+###
+
+# Add comment
+POST http://localhost:8080/api/comment
+Content-Type: application/json
+
+{
+  "game": "{{game_name}}",
+  "player": "{{player_name}}",
+  "comment": "{{comment_text}}",
+  "commentedOn": "{{commented_on_timestamp}}"
+}
+###
+
+# Get comments for a game
+GET http://localhost:8080/api/comment/{{game_name}}
+Content-Type: application/json
+###
+
+# Set rating
+POST http://localhost:8080/api/rating
+Content-Type: application/json
+
+{
+  "game": "{{game_name}}",
+  "player": "{{player_name}}",
+  "rating": {{rating}},
+  "ratedOn": "{{rated_on_timestamp}}"
+}
+###
+
+# Get average rating for a game
+GET http://localhost:8080/api/rating/{{game_name}}/average
+Content-Type: application/json
+###
+
+# Get rating for a specific player
+GET http://localhost:8080/api/rating/{{game_name}}/{{player_name}}
+Content-Type: application/json
+###
