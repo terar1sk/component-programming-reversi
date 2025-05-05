@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:insert="~{::title}">Reversi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<header>
+    <nav class="main-nav">
+        <a th:href="@{/reversi}">Game</a>
+        <a th:href="@{/reversi/scores}">Score</a>
+        <a th:href="@{/reversi/comments}">Comment</a>
+        <a th:href="@{/reversi/rating}">Rating</a>
+    </nav>
+</header>
+<main>
+    <div class="container">
+        <div th:insert="~{::body}"></div>
+    </div>
+</main>
+</body>
+</html>

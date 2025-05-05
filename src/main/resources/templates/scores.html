@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head">
+    <title>Top Scores</title>
+</head>
+<body>
+<main>
+    <section class="card">
+        <h2>Top Scores</h2>
+        <table class="scores-table">
+            <thead>
+            <tr><th>Player</th><th>Points</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${topScores}">
+                <td th:text="${s.player}">Player</td>
+                <td th:text="${s.points}">0</td>
+                <td th:text="${#dates.format(s.playedOn,'yyyy-MM-dd HH:mm')}">2025-05-05 22:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

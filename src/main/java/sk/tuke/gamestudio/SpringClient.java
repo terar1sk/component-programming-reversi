@@ -18,9 +18,16 @@ import sk.tuke.gamestudio.service.RatingService;
 import sk.tuke.gamestudio.service.CommentServiceJPA;
 import sk.tuke.gamestudio.service.RatingServiceJPA;
 
-@SpringBootApplication
-@ComponentScan(excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX,
-        pattern = "sk.tuke.gamestudio.server.*"))
+@SpringBootApplication(
+        scanBasePackages = "sk.tuke.gamestudio"
+)
+@ComponentScan(
+        basePackages = "sk.tuke.gamestudio",
+        excludeFilters = @ComponentScan.Filter(
+                type = FilterType.REGEX,
+                pattern = "sk\\.tuke\\.gamestudio\\.server\\..*"
+        )
+)
 public class SpringClient{
 
     public static void main(String[] args){

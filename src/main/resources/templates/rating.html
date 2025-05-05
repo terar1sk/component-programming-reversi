@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head">
+    <title>Rating</title>
+</head>
+<body>
+<main>
+    <section class="card">
+        <h2>Rating</h2>
+        <p>Average: <b th:text="${avgRating}">0</b></p>
+        <ul class="rating-list">
+            <li th:each="r : ${allRatings}">
+                <b th:text="${r.player}">Player</b>: <span th:text="${r.value}">3</span>
+            </li>
+        </ul>
+        <form th:action="@{/reversi/rating}" method="post">
+            <input type="text" name="player" placeholder="Your name" required/>
+            <select name="value" required>
+                <option th:each="i : ${#numbers.sequence(1,5)}"
+                        th:value="${i}" th:text="${i}">1</option>
+            </select>
+            <button type="submit">Rate</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

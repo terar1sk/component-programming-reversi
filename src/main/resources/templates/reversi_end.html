@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head">
+    <title>Game Over</title>
+</head>
+<body>
+<main>
+    <h2>Game Over</h2>
+    <p>Black: <b th:text="${blackCount}">0</b>  White: <b th:text="${whiteCount}">0</b></p>
+    <form th:action="@{/reversi/end}" method="post">
+        <input type="text" name="playerBlack" placeholder="Black player" required/>
+        <input type="text" name="playerWhite" placeholder="White player" required/>
+        <button type="submit">Save Results</button>
+    </form>
+</main>
+</body>
+</html>

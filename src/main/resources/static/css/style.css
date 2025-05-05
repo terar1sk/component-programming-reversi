@@ -1,0 +1,99 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #e0f6ef;
+    font-family: Arial, sans-serif;
+}
+
+.container{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-nav{
+    background-color: #70c1b3;
+    padding: 10px;
+    text-align: center;
+}
+
+.main-nav a{
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.main-nav a:hover{
+    text-decoration: underline;
+}
+
+.board{
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+.board td{
+    padding: 0;
+    width: 60px;
+    height: 60px;
+    background-color: #2e7d32;
+    border: 2px solid #3e8e41;
+}
+
+.board img{
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.card{
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin: 20px auto;
+}
+
+.scores-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.scores-table th,
+.scores-table td{
+    border: 1px solid #70c1b3;
+    padding: 8px;
+    text-align: center;
+}
+
+.comments-list{
+    list-style: none;
+    padding: 0;
+}
+
+.comments-list li{
+    margin-bottom: 8px;
+}
+
+form input[type="text"],
+form select {
+    padding: 8px;
+    margin-right: 10px;
+    width: 200px;
+    border: 1px solid #70c1b3;
+    border-radius: 4px;
+}
+
+form button{
+    padding: 8px 16px;
+    background-color: #70c1b3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form button:hover{
+    background-color: #578f7a;
+}

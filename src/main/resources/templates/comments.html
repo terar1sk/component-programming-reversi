@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout :: head">
+    <title>Comments</title>
+</head>
+<body>
+<main>
+    <section class="card">
+        <h2>Comments</h2>
+        <ul class="comments-list">
+            <li th:each="c : ${comments}">
+                <b th:text="${c.player}">Player</b>:
+                <span th:text="${c.comment}">Text</span>
+                <small th:text="${#dates.format(c.commentedOn,'yyyy-MM-dd HH:mm')}">2025-05-05 22:00</small>
+            </li>
+        </ul>
+        <form th:action="@{/reversi/comments}" method="post">
+            <input type="text" name="player" placeholder="Your name" required/>
+            <input type="text" name="text"   placeholder="Your comment..." required/>
+            <button type="submit">Add Comment</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

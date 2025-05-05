@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: header">
+    <title>Reversi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <nav class="main-nav">
+        <a th:href="@{/reversi}">Reversi</a>
+        <a href="#scores">Score</a>
+        <a href="#comments">Comment</a>
+        <a href="#rating">Rating</a>
+    </nav>
+</header>
+<div class="container main-wrapper">
+    <h1>Reversi</h1>
+    <p>Turn: <b th:text="${currentPlayer}">black</b></p>
+    <table class="board">
+        <tr th:each="r : ${#numbers.sequence(0, size - 1)}">
+            <td th:each="c : ${#numbers.sequence(0, size - 1)}">
+                <a th:href="@{/reversi(row=${r},col=${c})}">
+                    <img th:if="${board[r][c] == 0}" th:src="@{/images/base.png}"  alt="."/>
+                    <img th:if="${board[r][c] == 1}" th:src="@{/images/black.png}" alt="B"/>
+                    <img th:if="${board[r][c] == 2}" th:src="@{/images/white.png}" alt="W"/>
+                </a>
+            </td>
+        </tr>
+    </table>
+    <section id="scores" class="card">
+        <h2>Top Scores</h2>
+        <table class="scores-table">
+            <thead>
+            <tr><th>Player</th><th>Points</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${topScores}">
+                <td th:text="${s.player}">Player</td>
+                <td th:text="${s.points}">0</td>
+                <td th:text="${#dates.format(s.playedOn,'yyyy-MM-dd HH:mm')}">2025-04-01 12:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <section id="comments" class="card">
+        <h2>Comments</h2>
+        <ul class="comments-list">
+            <li th:each="c : ${comments}">
+                <b th:text="${c.player}">Player</b>:
+                <span th:text="${c.comment}">Comment text</span>
+                <small th:text="${#dates.format(c.commentedOn,'yyyy-MM-dd HH:mm')}">2025-04-01 12:00</small>
+            </li>
+        </ul>
+        <form th:action="@{/reversi/comment}" method="post">
+            <input type="text" name="player" placeholder="Your name" required>
+            <input type="text" name="text" placeholder="Your comment..." required>
+            <button type="submit">Add Comment</button>
+        </form>
+    </section>
+    <section id="rating" class="card">
+        <h2>Rating</h2>
+        <p>Average rating: <b th:text="${avgRating}">0</b></p>
+        <ul class="comments-list">
+        </ul>
+        <form th:action="@{/reversi/rating}" method="post">
+            <input type="text" name="player" placeholder="Your name" required>
+            <select name="value" required>
+                <option th:each="i : ${#numbers.sequence(1,5)}"
+                        th:value="${i}" th:text="${i}">1</option>
+            </select>
+            <button type="submit">Rate</button>
+        </form>
+    </section>
+</div>
+</body>
+</html>

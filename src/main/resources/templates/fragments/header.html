@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="header">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<nav class="header-nav">
+    <ul class="nav-left">
+        <li><a th:href="@{/}">Reversi</a></li>
+        <li><a th:href="@{/scores}">Score</a></li>
+        <li><a th:href="@{/comments}">Comment</a></li>
+        <li><a th:href="@{/ratings}">Rating</a></li>
+    </ul>
+</nav>
+</body>
+</html>
