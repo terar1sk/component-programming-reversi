@@ -7,3 +7,6 @@ https://youtu.be/TxH2T7eQPI0
 
 Reversi 2
 https://youtu.be/QnC5evML1FA
+
+Reversi 3
+https://youtu.be/RxJ1Ldg48vU
